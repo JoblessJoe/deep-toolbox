@@ -9,6 +9,7 @@ import type {} from '@deepseek-ai/dsh-client-locale/client'
 import { ToolboxPage } from './components/ToolboxPage'
 import { en, zh } from './locales'
 import { ensureStyles } from './styles'
+import { registerUpdateNotice } from 'dsh-update-kit'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -17,9 +18,10 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 }
 
 const TAB_ID = 'deep-toolbox'
-export const inject = ['slots', 'locale']
+export const inject = ['slots', 'locale', 'remote', 'remote:pluginManager']
 
 export function apply(ctx: ClientContext): void {
+  ctx.effect(() => registerUpdateNotice(ctx, 'deep-toolbox'), 'deep-toolbox: update notice')
   ensureStyles()
   const Page = (): ReactNode => <ToolboxPage ctx={ctx} />
   const t = ctx.locale.bind('toolbox')

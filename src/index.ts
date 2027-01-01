@@ -10,11 +10,13 @@
 import { registerReportTool } from './host/report-tool.ts'
 import { registerStatsRoute } from './host/stats-route.ts'
 import { trackOwners } from './owners/index.ts'
+import { registerUpdateHost } from 'dsh-update-kit/host'
 
 // `inject` always means *required* in dsh's cordis.
 export const inject = ['agents']
 
 export function apply(ctx: any): void {
+  ctx.effect(() => registerUpdateHost(ctx), 'deep-toolbox: update restart route')
   // Remember which plugin registers which tool, so plugin tools don't count as built-in.
   ctx.effect(() => trackOwners(ctx), 'deep-toolbox.owners')
   registerStatsRoute(ctx)
