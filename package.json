@@ -82,7 +82,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "prepublishOnly": "node scripts/build.mjs",
-    "test": "node test/stats.test.ts"
+    "test": "node --test \"test/**/*.test.ts\""
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

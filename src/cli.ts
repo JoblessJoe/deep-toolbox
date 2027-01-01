@@ -1,6 +1,6 @@
 // deep-toolbox CLI: the same report in a terminal (or for an agent via bash).
 //   deep-toolbox [days=30] [--errors <tool>] [--json] [--agent]
-import { agentSummary, clampDays, collect } from './stats'
+import { agentSummary, clampDays, collect } from './stats/index.ts'
 
 const args = process.argv.slice(2)
 const take = (flag: string): string | null => { const i = args.indexOf(flag); return i < 0 ? null : (args.splice(i, 2)[1] ?? '') }

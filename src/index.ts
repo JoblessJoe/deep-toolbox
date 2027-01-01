@@ -7,8 +7,8 @@
 // Numbers come from dsh's session logs (see ./stats); parsed files are cached
 // by mtime, so repeat calls only re-read sessions that changed.
 
-import { agentSummary, clampDays, collect } from './stats'
-import { trackOwners } from './owners'
+import { agentSummary, clampDays, collect } from './stats/index.ts'
+import { trackOwners } from './owners/index.ts'
 
 // `inject` always means *required* in dsh's cordis. `connection` only exists in
 // web profiles, so the route waits for it in a sub-plugin (ctx.inject below);
